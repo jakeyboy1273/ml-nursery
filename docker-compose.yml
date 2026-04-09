@@ -1,0 +1,12 @@
+services:
+  dev:
+    # This image comes with uv pre-installed!
+    image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      - UV_LINK_MODE=copy # Needed for Docker volumes
+    tty: true
+    stdin_open: true
+    command: /bin/bash
